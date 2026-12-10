@@ -3,6 +3,8 @@ pipeline {
 
     environment {
         AI_TUTOR_APP_DIR = "${WORKSPACE}/Ai-Tutor"
+        npm_config_cache = "${WORKSPACE}/.npm-cache"
+        CYPRESS_CACHE_FOLDER = "${WORKSPACE}/.cypress-cache"
     }
 
     options {
