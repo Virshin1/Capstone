@@ -1,0 +1,38 @@
+name: AI Tutor QA
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  browser-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: Ai-Tutor-QA
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: |
+            Ai-Tutor/package-lock.json
+            Ai-Tutor-QA/package-lock.json
+      - run: npm ci
+      - run: npm --prefix ../Ai-Tutor ci
+      - run: npx playwright install --with-deps chromium firefox
+      - run: npm run test:qa
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ai-tutor-qa-results
+          path: |
+            Ai-Tutor-QA/playwright-report/
+            Ai-Tutor-QA/test-results/
+          retention-days: 14

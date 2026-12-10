@@ -7,7 +7,6 @@ import IEPAssistant from './components/tools/IEPAssistant';
 import ExitTicketGenerator from './components/tools/ExitTicketGenerator';
 import ReportCommentGenerator from './components/tools/ReportCommentGenerator';
 import RecommendAssignments from './components/tools/RecommendAssignments';
-import ClassSnapshot from './components/tools/ClassSnapshot';
 import ClearDirectionsGenerator from './components/tools/ClearDirectionsGenerator';
 import MyDocuments from './components/MyDocuments';
 import OutputViewer from './components/OutputViewer';

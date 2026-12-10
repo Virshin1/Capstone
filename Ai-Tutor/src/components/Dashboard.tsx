@@ -114,7 +114,7 @@ const Dashboard: React.FC<DashboardProps> = ({ favorites, onToggleFavorite }) =>
     const isFavorite = favorites.includes(tool.id);
     return (
       <div
-        key={tool.title}
+        key={tool.id}
         className="bg-card rounded-2xl shadow-lg p-6 flex flex-col items-start gap-4 hover:shadow-2xl transition-shadow border border-slate-800 cursor-pointer relative group"
         onClick={() => navigate(tool.path)}
       >

@@ -182,6 +182,7 @@ const MyDocuments = () => {
                         <Download className="h-4 w-4" />
                       </button>
                       <button
+                        aria-label={`Delete ${doc.title}`}
                         className={`p-2 text-textSecondary hover:text-red-400 transition-colors ${deletingId === doc._id ? 'opacity-60 pointer-events-none' : ''}`}
                         onClick={e => { e.stopPropagation(); setConfirmDelete(doc); }}
                         disabled={deletingId === doc._id}

@@ -1,0 +1,7 @@
+/node_modules/
+/.app-under-test/
+/playwright-report/
+/test-results/
+/qa/selenium/target/
+/qa/results/
+.DS_Store

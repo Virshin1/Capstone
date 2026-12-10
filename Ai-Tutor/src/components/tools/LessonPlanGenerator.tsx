@@ -72,8 +72,9 @@ const LessonPlanGenerator = () => {
             <h2 className="text-lg font-bold text-accentYellow mb-2">Lesson Details</h2>
           </div>
           <div className="col-span-1">
-            <label className="block text-sm font-medium text-textSecondary mb-1">Subject</label>
+            <label htmlFor="lesson-subject" className="block text-sm font-medium text-textSecondary mb-1">Subject</label>
             <select
+              id="lesson-subject"
               value={formData.subject}
               onChange={(e) => setFormData({...formData, subject: e.target.value})}
               className="w-full bg-[#23262F] text-white border border-[#353945] rounded-xl px-3 py-2 focus:outline-none focus:ring-2 focus:ring-accentYellow focus:border-accentYellow transition-all duration-200"
@@ -89,8 +90,9 @@ const LessonPlanGenerator = () => {
             <p className="text-xs text-textSecondary mt-1">Choose the main subject for your lesson.</p>
           </div>
           <div className="col-span-1">
-            <label className="block text-sm font-medium text-textSecondary mb-1">Topic</label>
+            <label htmlFor="lesson-topic" className="block text-sm font-medium text-textSecondary mb-1">Topic</label>
             <input
+              id="lesson-topic"
               type="text"
               value={formData.topic}
               onChange={(e) => setFormData({...formData, topic: e.target.value})}
@@ -101,8 +103,9 @@ const LessonPlanGenerator = () => {
             <p className="text-xs text-textSecondary mt-1">What is the specific topic for this lesson?</p>
           </div>
           <div className="col-span-1">
-            <label className="block text-sm font-medium text-textSecondary mb-1">Grade Level</label>
+            <label htmlFor="lesson-gradeLevel" className="block text-sm font-medium text-textSecondary mb-1">Grade Level</label>
             <select
+              id="lesson-gradeLevel"
               value={formData.gradeLevel}
               onChange={(e) => setFormData({...formData, gradeLevel: e.target.value})}
               className="w-full bg-[#23262F] text-white border border-[#353945] rounded-xl px-3 py-2 focus:outline-none focus:ring-2 focus:ring-accentYellow focus:border-accentYellow transition-all duration-200"
@@ -126,8 +129,9 @@ const LessonPlanGenerator = () => {
             <p className="text-xs text-textSecondary mt-1">Select the grade level for your students.</p>
           </div>
           <div className="col-span-1">
-            <label className="block text-sm font-medium text-textSecondary mb-1">Duration</label>
+            <label htmlFor="lesson-duration" className="block text-sm font-medium text-textSecondary mb-1">Duration</label>
             <select
+              id="lesson-duration"
               value={formData.duration}
               onChange={(e) => setFormData({...formData, duration: e.target.value})}
               className="w-full bg-[#23262F] text-white border border-[#353945] rounded-xl px-3 py-2 focus:outline-none focus:ring-2 focus:ring-accentYellow focus:border-accentYellow transition-all duration-200"
@@ -145,8 +149,9 @@ const LessonPlanGenerator = () => {
             <h2 className="text-lg font-bold text-accentYellow mb-2 mt-2">Objectives & Materials</h2>
           </div>
           <div className="col-span-1 md:col-span-2">
-            <label className="block text-sm font-medium text-textSecondary mb-1">Learning Objectives</label>
+            <label htmlFor="lesson-objectives" className="block text-sm font-medium text-textSecondary mb-1">Learning Objectives</label>
             <textarea
+              id="lesson-objectives"
               value={formData.objectives}
               onChange={(e) => setFormData({...formData, objectives: e.target.value})}
               className="w-full bg-[#23262F] text-white border border-[#353945] rounded-xl px-3 py-2 focus:outline-none focus:ring-2 focus:ring-accentYellow focus:border-accentYellow transition-all duration-200"
@@ -157,8 +162,9 @@ const LessonPlanGenerator = () => {
             <p className="text-xs text-textSecondary mt-1">Describe the main learning goals for this lesson.</p>
           </div>
           <div className="col-span-1 md:col-span-2">
-            <label className="block text-sm font-medium text-textSecondary mb-1">Materials Needed</label>
+            <label htmlFor="lesson-materials" className="block text-sm font-medium text-textSecondary mb-1">Materials Needed</label>
             <textarea
+              id="lesson-materials"
               value={formData.materials}
               onChange={(e) => setFormData({...formData, materials: e.target.value})}
               className="w-full bg-[#23262F] text-white border border-[#353945] rounded-xl px-3 py-2 focus:outline-none focus:ring-2 focus:ring-accentYellow focus:border-accentYellow transition-all duration-200"

@@ -1,0 +1,18 @@
+{
+  "name": "ai-tutor-qa",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "qa:build-app": "node qa/scripts/build-app.mjs",
+    "qa:serve": "node qa/scripts/server.mjs",
+    "qa:cypress": "cypress run --config-file qa/cypress/cypress.config.mjs",
+    "test:qa": "playwright test",
+    "test:qa:report": "playwright show-report"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.1",
+    "cypress": "15.21.2",
+    "vite": "7.0.5"
+  }
+}
