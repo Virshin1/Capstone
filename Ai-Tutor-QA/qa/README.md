@@ -62,7 +62,7 @@ Each run requires the full expected request count, zero failed samples, and p95 
 
 ### Jenkins
 
-Create a Pipeline job from SCM using the Capstone repository and its root `Jenkinsfile`. Provide a build node labeled `qa-linux` with the tools above, `curl`, a free port 4180, and the Jenkins Pipeline and JUnit plugins. The job builds the app from the same Capstone revision, runs all three suites, marks the build failed when a suite fails, and archives the reports, screenshots, logs, and JMeter dashboards.
+Create a Pipeline job from SCM using the Capstone repository and its root `Jenkinsfile`. Provide an available build node with the tools above, `curl`, a free port 4180, and the Jenkins Pipeline and JUnit plugins. The job builds the app from the same Capstone revision, runs all three suites, marks the build failed when a suite fails, and archives the reports, screenshots, logs, and JMeter dashboards.
 
 ## Additional Playwright regression suite
 

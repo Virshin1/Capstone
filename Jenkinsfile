@@ -1,5 +1,5 @@
 pipeline {
-    agent { label 'qa-linux' }
+    agent any
 
     environment {
         AI_TUTOR_APP_DIR = "${WORKSPACE}/Ai-Tutor"
@@ -15,6 +15,11 @@ pipeline {
     stages {
         stage('Install and build') {
             steps {
+                script {
+                    if (fileExists('/opt/homebrew/opt/node@22/bin/node')) {
+                        env.PATH = "/opt/homebrew/opt/node@22/bin:/opt/homebrew/bin:${env.PATH}"
+                    }
+                }
                 deleteDir()
                 checkout scm
                 dir('Ai-Tutor') {
@@ -55,20 +60,20 @@ pipeline {
                     }
                 }
             }
-        }
-    }
-    post {
-        always {
-            archiveArtifacts artifacts: 'Ai-Tutor-QA/qa/selenium/target/qa-report/**,Ai-Tutor-QA/qa/results/**/*.log,Ai-Tutor-QA/qa/results/**/*.png,Ai-Tutor-QA/qa/results/**/*.jtl,Ai-Tutor-QA/qa/results/jmeter/**/*-report/**', allowEmptyArchive: true
-            junit testResults: 'Ai-Tutor-QA/qa/selenium/target/surefire-reports/TEST-*.xml,Ai-Tutor-QA/qa/results/cypress/junit-*.xml', allowEmptyResults: true
-        }
-        cleanup {
-            sh '''
-                if [ -f Ai-Tutor-QA/qa/results/fixture-server.pid ]; then
-                    kill "$(cat Ai-Tutor-QA/qa/results/fixture-server.pid)" 2>/dev/null || true
-                    rm -f Ai-Tutor-QA/qa/results/fixture-server.pid
-                fi
-            '''
+            post {
+                always {
+                    archiveArtifacts artifacts: 'Ai-Tutor-QA/qa/selenium/target/qa-report/**,Ai-Tutor-QA/qa/results/**/*.log,Ai-Tutor-QA/qa/results/**/*.png,Ai-Tutor-QA/qa/results/**/*.jtl,Ai-Tutor-QA/qa/results/jmeter/**/*-report/**', allowEmptyArchive: true
+                    junit testResults: 'Ai-Tutor-QA/qa/selenium/target/surefire-reports/TEST-*.xml,Ai-Tutor-QA/qa/results/cypress/junit-*.xml', allowEmptyResults: true
+                }
+                cleanup {
+                    sh '''
+                        if [ -f Ai-Tutor-QA/qa/results/fixture-server.pid ]; then
+                            kill "$(cat Ai-Tutor-QA/qa/results/fixture-server.pid)" 2>/dev/null || true
+                            rm -f Ai-Tutor-QA/qa/results/fixture-server.pid
+                        fi
+                    '''
+                }
+            }
         }
     }
 }
