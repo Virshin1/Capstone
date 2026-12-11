@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import Dashboard from './components/Dashboard';
 import LessonPlanGenerator from './components/tools/LessonPlanGenerator';
@@ -18,14 +18,6 @@ import EnhancedDashboard from './components/EnhancedDashboard';
 
 function App() {
   const [favorites, setFavorites] = useState<string[]>([]);
-  const [apiMessage, setApiMessage] = useState<string>('');
-
-  useEffect(() => {
-    fetch('/api/sample')
-      .then(res => res.json())
-      .then(data => setApiMessage(data.message))
-      .catch(() => setApiMessage('Could not connect to backend.'));
-  }, []);
 
   const toggleFavorite = (toolId: string) => {
     setFavorites(prev => 
@@ -38,11 +30,6 @@ function App() {
   return (
     <Router>
       <div className="min-h-screen bg-slate-900 text-white">
-        {apiMessage && (
-          <div className="bg-green-900 text-green-200 px-4 py-2 text-center">
-            Backend: {apiMessage}
-          </div>
-        )}
         <Header />
         <Routes>
           <Route 

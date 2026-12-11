@@ -1,6 +1,6 @@
 # AI Tutor Tools
 
-AI Tutor Tools is a teacher-focused workspace for creating, organizing, analyzing, and sharing classroom materials. The primary application is a React and TypeScript single-page app backed by an Express API, MongoDB, and an optional Groq-powered generation service. A separate vanilla HTML/CSS/JavaScript implementation is also included under `vanilla/`.
+AI Tutor Tools is a teacher-focused workspace for creating, organizing, analyzing, and sharing classroom materials. The primary application is a React and TypeScript single-page app backed by an Express API, MongoDB, and an optional Groq-powered generation service. The vanilla frontend lives in the separate [Ai-Tutor-Vanilla repository](https://github.com/Virshin1/Ai-Tutor-Vanilla).
 
 ## What It Does
 
@@ -22,15 +22,9 @@ The application brings common teaching workflows into one place:
 
 Generated content should be reviewed by an educator before it is used with students. In particular, IEP and report-comment output is drafting assistance, not a substitute for professional judgment, school policy, or legal requirements.
 
-## Application Variants
-
-### React application
+## React application
 
 The React/Vite application is the main implementation. It provides typed components, client-side routing, Tailwind CSS styling, Chart.js visualizations, Markdown rendering, and a development proxy for `/api` requests.
-
-### Vanilla application
-
-`vanilla/` contains a framework-free implementation of the same general product. It uses standard browser JavaScript, hash-based routing, local storage, and the same `/api` backend conventions. See [vanilla/README.md](vanilla/README.md) for its structure and limitations.
 
 ## Architecture
 
@@ -65,7 +59,6 @@ The main source directories are:
 │       ├── models/                     # Mongoose document models
 │       ├── services/                   # PDF, analytics, and Classroom services
 │       └── utils/gemini.ts             # Groq-compatible AI client helpers
-├── vanilla/                            # Alternate browser-only frontend
 ├── GOOGLE_CLASSROOM_SETUP.md           # Detailed Classroom setup notes
 ├── vite.config.ts                      # React plugin and API proxy
 └── package.json                        # Frontend scripts and dependencies
