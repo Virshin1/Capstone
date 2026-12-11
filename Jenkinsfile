@@ -64,6 +64,7 @@ pipeline {
             }
             post {
                 always {
+                    sh 'python3 Ai-Tutor-QA/qa/scripts/selenium-summary.py'
                     archiveArtifacts artifacts: 'Ai-Tutor-QA/qa/selenium/target/qa-report/**,Ai-Tutor-QA/qa/results/**/*.log,Ai-Tutor-QA/qa/results/**/*.png,Ai-Tutor-QA/qa/results/**/*.jtl,Ai-Tutor-QA/qa/results/jmeter/**/*-report/**', allowEmptyArchive: true
                     junit testResults: 'Ai-Tutor-QA/qa/selenium/target/surefire-reports/TEST-*.xml,Ai-Tutor-QA/qa/results/cypress/junit-*.xml', allowEmptyResults: true
                 }

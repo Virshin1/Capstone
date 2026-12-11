@@ -46,6 +46,7 @@ bash -o pipefail -c 'npm run qa:cypress 2>&1 | tee qa/results/cypress/execution.
 bash qa/scripts/run-load.sh
 ```
 
+- In Jenkins Build Artifacts, open `qa/selenium/target/qa-report/index.html` for the readable Selenium summary. For a local copy, run `python3 qa/scripts/selenium-summary.py` after Selenium. The full Extent report is linked from the summary and can be downloaded with its screenshots for interactive viewing.
 - Selenium writes `qa/selenium/target/qa-report/ExtentReport.html`, `execution.log`, and screenshots for each completed test. Surefire writes JUnit XML under `qa/selenium/target/surefire-reports/`.
 - Cypress writes JUnit XML and screenshots under `qa/results/cypress/`. The terminal command above also saves its run log.
 - JMeter writes one JTL, one runtime log, and one HTML dashboard per scenario under `qa/results/jmeter/run.*/`.
